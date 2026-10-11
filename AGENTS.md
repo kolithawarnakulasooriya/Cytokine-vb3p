@@ -1,6 +1,6 @@
 # Codex instructions — Agentic Immune System
 
-Read README.md and nbody.py before making changes.
+Read README.md and src directory before making changes.
 
 ## Research goal
 
