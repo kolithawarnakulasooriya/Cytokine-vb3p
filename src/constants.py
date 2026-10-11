@@ -1,0 +1,1 @@
+G: float = 1.0 # Dimensionless demo units; override for physical SI units.
