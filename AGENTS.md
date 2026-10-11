@@ -6,9 +6,6 @@ read it before implementing that milestone.
 
 ## Canonical source layout
 
-The project intentionally uses focused modules. There is no `nbody.py`, and
-one must not be created, restored, or used as a compatibility facade.
-
 - Models: `src.agents.data_classes`
 - Coordination: `src.agents.coordinator_agent`
 - Body physics: `src.agents.physics_body_agent`
@@ -106,32 +103,3 @@ isolation, and measurable error propagation matter more than LLM autonomy.
 - Use held-out runs for final threshold evaluation and retain configurations
   needed to reproduce each trial.
 - Distinguish body-level attribution from global anomaly detection.
-
-## Testing and workflow
-
-- Run `python -m unittest discover -s tests -v` before and after a refactor or
-  security-policy change.
-- First repair any collection/import failure; a test command that collected no
-  valid tests is not a passing baseline.
-- Migrate stale `src.nbody` imports to the canonical split modules rather
-  than adding an `nbody.py` compatibility layer.
-- Add regression tests for state validation, unequal-mass physics,
-  conservation, synchronization, stale writes, duplicate writes, and
-  incomplete commits.
-- Add regression tests for every detection policy, atomic rejection, verifier
-  failure, audit record, controlled fault, and clean-run false positive.
-- After security changes, run at least one clean secure simulation and one
-  controlled rejected-fault experiment.
-- Record commands, seeds, body count, timestep, step count, tolerances, and
-  timing methodology in experiment results.
-
-## Engineering constraints
-
-- Target Python 3.10+ and prefer the standard library and type annotations
-  unless a dependency has a documented scientific need.
-- Keep changes small and reviewable; do not silently rewrite unrelated user
-  work.
-- Do not add secrets, API keys, uncontrolled network calls, or cloud resources.
-- For a future separate-process observer, use a canonical versioned schema,
-  authenticated transport, replay protection, sequence checks, digest chaining,
-  bounded timeouts, and explicit key rotation.
